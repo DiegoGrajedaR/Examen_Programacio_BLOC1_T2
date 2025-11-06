@@ -5,19 +5,24 @@ public class Program
     public static void Main()
     {
 
-        const string InputMsg = "Introdueix un número (0 per sortir):";
-        const string EndMsg = "Programa finalitzat";
-        const string InvalidNumMsg = "El nombre introduit no és enter"; 
+        const string InputMsg = "Introdueix el número secret del nivell:";
+        const string DoorsGeneratedMsg = "S'han generat {0} portes";
+        const string DoorsOpenedMsg = "Pots obrir les portes: "; 
+        const string InvalidNumMsg = "Nombre invalid, no enter: "; 
+        const string EndMsg = "Programa finalitzat"; 
 
         int numUser;
-        string divisors = "";
+        string portes = "";
         bool exitGame = false;
+        Random random = new Random();
+        int numDoors = 0; 
 
 
         while (!exitGame) 
         {
             Console.WriteLine(InputMsg);
             numUser = Convert.ToInt32(Console.ReadLine());
+            numDoors = random.Next(5, 16);
 
             if (numUser < 0)
             {
@@ -29,14 +34,14 @@ public class Program
             }
             else 
             {
-                for (int i = 1; i <= numUser; i++) 
+                for (int i = 1; i <= numDoors; i++) 
                 {
-                    if (numUser % i == 0) 
+                    if (i * numUser < numDoors) 
                     {
-                        divisors = divisors + $"{i} ";
+                        portes = portes + $"{i} ";
                     }
                 }
-                Console.WriteLine($"Els números divisors de {numUser} són: {divisors}");
+                Console.WriteLine($"Pots obrir les portes: {portes}");
             }
         }
         Console.WriteLine(EndMsg);
