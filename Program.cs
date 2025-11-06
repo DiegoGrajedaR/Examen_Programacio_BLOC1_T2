@@ -5,55 +5,42 @@ public class Program
     public static void Main()
     {
 
-        const string IntroMsg = "Let's start the game. If you have 5 coins you win but if you lost your 3 lives you lose.";
-        const string WinMsg= "You've won!";
-        const string LoseMsg= "You've lost!";
-        const string TrapMsg= "Trap found!";
-        const string CoinsMsg= "Coin found!";
-        const int TrapFound = 0;
-        const int CoinFound = 1;
-        const int CoinsWin = 5;
+        const string InputMsg = "Introdueix un número (0 per sortir):";
+        const string EndMsg = "Programa finalitzat";
+        const string InvalidNumMsg = "El nombre introduit no és enter"; 
 
-        int coins = 0;
-        int lives = 3;
-        int userFound = 0;
-        bool youWin = false;
-        Random random = new Random();
+        int numUser;
+        string divisors = "";
+        bool exitGame = false;
 
 
-        Console.WriteLine(IntroMsg);
-        while (lives > 0 && !youWin) 
+        while (!exitGame) 
         {
-            userFound = random.Next(0,2);
+            Console.WriteLine(InputMsg);
+            numUser = Convert.ToInt32(Console.ReadLine());
 
-            if (userFound == TrapFound) 
+            if (numUser < 0)
             {
-                lives = lives - 1;
-                Console.WriteLine(TrapMsg);
-                Console.WriteLine($"Lives: {lives}");
-                Console.WriteLine($"Coins: {coins}");
+                Console.WriteLine(InvalidNumMsg);
             }
-            else if (userFound == CoinFound)
+            else if (numUser == 0)
             {
-                coins = coins + 1;
-                Console.WriteLine(CoinsMsg);
-                Console.WriteLine($"Lives: {lives}");
-                Console.WriteLine($"Coins: {coins}");
-                if (coins == CoinsWin) 
+                exitGame = true;
+            }
+            else 
+            {
+                for (int i = 1; i <= numUser; i++) 
                 {
-                    youWin = true;
+                    if (numUser % i == 0) 
+                    {
+                        divisors = divisors + $"{i} ";
+                    }
                 }
+                Console.WriteLine($"Els números divisors de {numUser} són: {divisors}");
             }
+        }
+        Console.WriteLine(EndMsg);
 
-        }
-        if (youWin)
-        {
-            Console.WriteLine(WinMsg);
-        }
-        else 
-        {
-            Console.WriteLine(LoseMsg);
-        }
 
     }
 }
